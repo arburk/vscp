@@ -1,6 +1,10 @@
 name: Android CI
 
-on: [push]
+# Branches only: a tag push points at a commit this workflow already verified, and the
+# release workflow builds it again anyway.
+on:
+  push:
+    branches: [ '**' ]
 
 jobs:
   build:
