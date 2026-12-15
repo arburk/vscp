@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<TableLayout
+<!--
+  All rows share the available height via layout_weight, so buttons and texts
+  grow and shrink with the screen size. Texts use AppCompat auto-sizing to fit
+  the space they get.
+-->
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/timer_table_layout"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/timer_layout"
     android:keepScreenOn="true"
+    android:orientation="vertical"
+    android:padding="@dimen/timer_screen_padding"
     android:layout_height="match_parent"
     android:layout_width="match_parent">
 
@@ -11,104 +19,116 @@
       android:id="@+id/small_blind"
       android:text="small"
       android:layout_width="match_parent"
-      android:textSize="@dimen/timer_button_next_prev_text_size"
-      android:padding="@dimen/timer_button_next_prev_padding"
+      android:layout_height="0dp"
+      android:layout_weight="2"
+      android:gravity="center"
+      android:maxLines="1"
       android:fontFamily="@font/dosis_extrabold"
-      android:textAlignment="center"/>
+      app:autoSizeTextType="uniform"
+      app:autoSizeMinTextSize="24sp"
+      app:autoSizeMaxTextSize="@dimen/timer_blind_max_text_size"/>
 
-  <TableRow
+  <LinearLayout
+      android:orientation="horizontal"
       android:layout_width="match_parent"
-      android:layout_height="match_parent"
-      android:paddingTop="@dimen/table_row_poker_timer_play_pause_padding_top">
+      android:layout_height="0dp"
+      android:layout_weight="2"
+      android:layout_marginTop="@dimen/timer_row_spacing"
+      android:layout_marginBottom="@dimen/timer_row_spacing">
 
     <ImageButton
         android:id="@+id/prev_blind"
         android:src="@drawable/previous"
         android:scaleType="fitCenter"
-        android:layout_marginTop="6dp"
-        android:layout_marginStart="30dp"
-        android:paddingTop="4dp"
-        android:paddingBottom="4dp"
-        android:layout_height="35dp"
-        android:layout_width="10dp"
+        android:padding="@dimen/timer_button_icon_padding"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
         android:layout_weight="1"
         android:background="@drawable/image_button_background"
         android:contentDescription="@string/btn_desc_prev_blind"/>
 
-    <ImageView
-        android:id="@+id/blankLeft"
-        android:layout_weight=".75"
-        android:contentDescription="@string/img_desc_placeholder"/>
-
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/pause_button"
         android:visibility="gone"
         android:text="Pause"
-        android:layout_marginLeft="@dimen/timer_button_play_pause_margin"
-        android:layout_marginRight="@dimen/timer_button_play_pause_margin"
-        android:layout_height="wrap_content"
-        android:layout_width="@dimen/timer_button_play_pause_width"
-        android:layout_weight="1"/>
+        android:maxLines="1"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:layout_marginStart="@dimen/timer_button_spacing"
+        android:layout_marginEnd="@dimen/timer_button_spacing"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.5"
+        app:autoSizeTextType="uniform"
+        app:autoSizeMinTextSize="14sp"
+        app:autoSizeMaxTextSize="64sp"/>
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/play_button"
         android:visibility="visible"
         android:text="Play"
-        android:layout_marginLeft="@dimen/timer_button_play_pause_margin"
-        android:layout_marginRight="@dimen/timer_button_play_pause_margin"
-        android:layout_height="wrap_content"
-        android:layout_width="@dimen/timer_button_play_pause_width"
-        android:layout_weight="1"/>
-
-    <ImageView
-        android:id="@+id/blankRight"
-        android:layout_weight=".75"
-        android:contentDescription="@string/img_desc_placeholder"/>
+        android:maxLines="1"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:layout_marginStart="@dimen/timer_button_spacing"
+        android:layout_marginEnd="@dimen/timer_button_spacing"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.5"
+        app:autoSizeTextType="uniform"
+        app:autoSizeMinTextSize="14sp"
+        app:autoSizeMaxTextSize="64sp"/>
 
     <ImageButton
         android:hapticFeedbackEnabled="true"
         android:id="@+id/next_blind"
         android:src="@drawable/next"
-        android:background="@drawable/image_button_background"
         android:scaleType="fitCenter"
-        android:layout_marginTop="6dp"
-        android:layout_marginEnd="30dp"
-        android:paddingTop="4dp"
-        android:paddingBottom="4dp"
-        android:layout_height="35dp"
-        android:layout_width="10dp"
+        android:padding="@dimen/timer_button_icon_padding"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
         android:layout_weight="1"
+        android:background="@drawable/image_button_background"
         android:contentDescription="@string/btn_desc_next_blind"/>
 
-  </TableRow>
+  </LinearLayout>
 
-    <TextView
-        android:id="@+id/time_left"
-        android:text="time:left"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:textSize="36sp"
-        android:padding="5dp"
-        android:fontFamily="@font/dosis_extrabold"
-        android:textAlignment="center"/>
+  <TextView
+      android:id="@+id/time_left"
+      android:text="time:left"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1.2"
+      android:gravity="center"
+      android:maxLines="1"
+      android:fontFamily="@font/dosis_extrabold"
+      app:autoSizeTextType="uniform"
+      app:autoSizeMinTextSize="18sp"
+      app:autoSizeMaxTextSize="@dimen/timer_time_left_max_text_size"/>
 
   <TextView
       android:id="@+id/big_blind"
       android:text="big"
       android:layout_width="match_parent"
-      android:textSize="@dimen/timer_button_next_prev_text_size"
-      android:paddingTop="@dimen/tv_big_blind_padding_top"
+      android:layout_height="0dp"
+      android:layout_weight="2"
+      android:gravity="center"
+      android:maxLines="1"
       android:fontFamily="@font/dosis_extrabold"
-      android:textAlignment="center"/>
+      app:autoSizeTextType="uniform"
+      app:autoSizeMinTextSize="24sp"
+      app:autoSizeMaxTextSize="@dimen/timer_blind_max_text_size"/>
 
-  <com.google.android.material.floatingactionbutton.FloatingActionButton
-      android:id="@+id/fab"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_gravity="bottom|end"
-      android:layout_marginEnd="@dimen/fab_margin"
-      android:backgroundTint="@color/purple_500"
+  <ImageButton
+      android:id="@+id/edit_blinds"
       android:src="@drawable/edit_pen"
+      android:scaleType="fitCenter"
+      android:padding="@dimen/timer_button_icon_padding"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1"
+      android:layout_marginTop="@dimen/timer_row_spacing"
+      android:background="@drawable/image_button_background"
       android:contentDescription="@string/btn_desc_blind_config"/>
 
-</TableLayout>
+</LinearLayout>

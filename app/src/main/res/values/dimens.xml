@@ -1,11 +1,12 @@
 <resources>
-  <dimen name="fab_margin">16dp</dimen>
-  <dimen name="timer_button_play_pause_width">30dp</dimen>
-  <dimen name="timer_button_play_pause_margin">20dp</dimen>
-  <dimen name="timer_button_next_prev_text_size">96sp</dimen>
-  <dimen name="timer_button_next_prev_padding">25dp</dimen>
-  <dimen name="table_row_poker_timer_play_pause_padding_top">10dp</dimen>
-  <dimen name="tv_big_blind_padding_top">30dp</dimen>
+  <!-- poker timer screen: sizes scale via layout weights, these are only bounds/spacing -->
+  <dimen name="timer_screen_padding">12dp</dimen>
+  <dimen name="timer_row_spacing">8dp</dimen>
+  <dimen name="timer_button_spacing">8dp</dimen>
+  <dimen name="timer_button_icon_padding">8dp</dimen>
+  <dimen name="timer_blind_max_text_size">160sp</dimen>
+  <dimen name="timer_time_left_max_text_size">96sp</dimen>
+
   <dimen name="list_view_rounds_height">450dp</dimen>
 
   <!-- round settings row -->

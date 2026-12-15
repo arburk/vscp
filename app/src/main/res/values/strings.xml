@@ -11,7 +11,6 @@
   <string name="action_webpage">VSCP website</string>
   <string name="title_activity_setting_timer">SettingTimerActivity</string>
   <string name="btn_desc_prev_blind">button to jump back to previous blind</string>
-  <string name="img_desc_placeholder">placeholder_img</string>
   <string name="btn_desc_next_blind">button to jump forward to next blind</string>
   <string name="btn_desc_blind_config">Configure blind levels</string>
 

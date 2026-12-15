@@ -93,7 +93,7 @@ class PokerTimer : Fragment() {
       binding.timeLeft.text = remainingTime
     }
 
-    binding.fab.setOnClickListener { findNavController().navigate(R.id.action_Timer_to_TimerSettings) }
+    binding.editBlinds.setOnClickListener { findNavController().navigate(R.id.action_Timer_to_TimerSettings) }
   }
 
   private fun switchPlayPauseButtonsVisibility() {
