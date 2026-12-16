@@ -1,8 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(git *)",
-      "mcp__github__issue_read"
-    ]
-  }
-}

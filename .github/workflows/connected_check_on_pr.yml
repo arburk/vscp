@@ -12,7 +12,7 @@ jobs:
   build:
     runs-on: ubuntu-latest # https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2204-Readme.md
     timeout-minutes: 60
-    # API 37 only has preview-grade images, so it must not block the PR.
+    # Rows marked experimental have not passed on CI yet, so they must not block the PR.
     continue-on-error: ${{ matrix.experimental }}
     strategy:
       # Allow tests to continue on other devices if they fail on one device.
@@ -33,8 +33,9 @@ jobs:
           - { api-level: '35',   target: aosp_atd,    experimental: false }
           - { api-level: '36',   target: aosp_atd,    experimental: false }
           # API 37 is published minor-versioned only (platforms;android-37.0,
-          # system-images;android-37.0;google_apis) and has no aosp/atd image.
-          - { api-level: '37.0', target: google_apis, experimental: true }
+          # system-images;android-37.0;aosp_atd). Keep it experimental until it has
+          # passed on CI once.
+          - { api-level: '37.0', target: aosp_atd,    experimental: true }
 
     steps:
       - name: checkout source
@@ -89,10 +90,15 @@ jobs:
           api-level: ${{ matrix.api-level }}
           target: ${{ matrix.target }}
           arch: x86_64
-          channel: canary
+          # Pin to stable so emulator updates cannot silently break the matrix.
+          # Every system image in the matrix, API 37.0 included, is on stable.
+          channel: stable
           force-avd-creation: false
           emulator-boot-timeout: 300
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -logcat-output ${{ github.workspace }}/app/build/reports/avd${{ matrix.api-level }}.log
+          # From API 31 the emulator opens -logcat-output as a QEMU chardev, which
+          # aborts the boot if the target directory does not exist.
+          pre-emulator-launch-script: mkdir -p ${{ runner.temp }}/avd
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -logcat-output ${{ runner.temp }}/avd/logcat-${{ matrix.api-level }}.log
           disable-animations: true
           script: ./gradlew connectedCheck
 
@@ -104,4 +110,5 @@ jobs:
           path: |
             **/build/reports/*
             **/build/outputs/*/connected/*
+            ${{ runner.temp }}/avd/*
           retention-days: 14

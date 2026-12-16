@@ -1,5 +1,10 @@
 <resources>
-  <dimen name="fab_margin">48dp</dimen>
+  <dimen name="timer_screen_padding">24dp</dimen>
+  <dimen name="timer_row_spacing">16dp</dimen>
+  <dimen name="timer_button_spacing">16dp</dimen>
+  <dimen name="timer_button_icon_padding">16dp</dimen>
+  <dimen name="timer_blind_max_text_size">240sp</dimen>
+  <dimen name="timer_time_left_max_text_size">144sp</dimen>
 
   <!-- round settings row -->
   <dimen name="round_row_text_size">20sp</dimen>
