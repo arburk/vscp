@@ -12,11 +12,16 @@ VSCP PokerTimer is a native Android app (Kotlin) for managing a poker sit'n'go t
   plus the `FOREGROUND_SERVICE_SPECIAL_USE` permission — without it `startForeground()` throws at
   runtime and lint fails the build.
 - Managed-device test targets are defined for API 27–37; the `supportedSdks` group runs 27–36.
-  API 29 has no ATD image (`aosp`), API 37 has neither AOSP nor ATD (`google`).
+  API 29 has no ATD image (`aosp`); `pixel6api37` uses `google`.
 - API 37 SDK packages are published **minor-versioned only**: `platforms;android-37.0`,
-  `system-images;android-37.0;google_apis;x86_64` — `platforms;android-37` does not exist.
+  `system-images;android-37.0;{default,google_apis,aosp_atd,google_atd};x86_64` —
+  `platforms;android-37` does not exist.
   `ManagedVirtualDevice` has no minor-version field, so `pixel6api37` cannot resolve its image and
-  stays out of the group; API 37 is covered by the CI matrix (`api-level: '37.0'`, non-blocking).
+  stays out of the group; API 37 is covered by the CI matrix (`api-level: '37.0'`, `aosp_atd`,
+  non-blocking).
+- The CI emulator runs on the `stable` channel. `canary` installs a newer emulator than stable,
+  so emulator updates could break the matrix with no change in the repo. Every system image
+  in the matrix is published on `stable`.
 
 ## Common commands
 
