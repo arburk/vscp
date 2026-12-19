@@ -8,6 +8,26 @@ Pokertimer and sit'n'go tournament as native Android app to learn this technolog
 Project was launched in order to learn more about native Android application development using kotlin.
 
 
+## Web version
+
+The poker timer also runs in the browser, without installation: <https://arburk.github.io/vscp/>
+
+It is a static page in [`web/`](web/) and uses the same blind levels, timings and sounds as the app
+(countdown before every new level, warning before the level ends). Round minutes, warning minutes
+and the blind levels are kept in the browser's local storage, so they survive a reload.
+The timer is based on wall time and the sounds are scheduled ahead with the Web Audio API, so it
+keeps time in a background tab. While the timer runs, the page asks the browser to keep the screen on.
+
+Keyboard: `Space` play/pause, `←`/`→` previous/next level.
+
+Build and preview locally (copies sounds, fonts and icon from the Android resources):
+```bash
+web/build.sh _site
+python3 -m http.server -d _site 8000   # http://localhost:8000
+```
+The workflow [`pages.yml`](.github/workflows/pages.yml) publishes the page on every push to `main`
+that touches `web/`. One-time setup: *Settings > Pages > Build and deployment > Source: GitHub Actions*.
+
 ## Installation
 
 The app is not published in the Play Store. Signed APKs are attached to every
