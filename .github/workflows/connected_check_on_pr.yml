@@ -1,11 +1,28 @@
 name: Instrumented Tests
 
+# Runs only when app code, the Gradle build or this workflow changed.
 on:
   pull_request:
     types: [opened, reopened, synchronize]
+    paths:
+      - 'app/**'
+      - 'gradle/**'
+      - '*.gradle'
+      - 'gradle.properties'
+      - 'gradlew'
+      - 'gradlew.bat'
+      - '.github/workflows/connected_check_on_pr.yml'
   push:
     branches:
       - 'main'
+    paths:
+      - 'app/**'
+      - 'gradle/**'
+      - '*.gradle'
+      - 'gradle.properties'
+      - 'gradlew'
+      - 'gradlew.bat'
+      - '.github/workflows/connected_check_on_pr.yml'
 
 
 jobs:
