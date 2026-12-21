@@ -2,9 +2,20 @@ name: Android CI
 
 # Branches only: a tag push points at a commit this workflow already verified, and the
 # release workflow builds it again anyway.
+# Runs only when app code, the Gradle build or this workflow changed. Docs or web-only
+# pushes (README, web/, ...) start no run, so the required checks stay missing on such a
+# PR and it needs an admin merge.
 on:
   push:
     branches: [ '**' ]
+    paths:
+      - 'app/**'
+      - 'gradle/**'
+      - '*.gradle'
+      - 'gradle.properties'
+      - 'gradlew'
+      - 'gradlew.bat'
+      - '.github/workflows/android_ci.yml'
 
 jobs:
   # Docs or web-only changes (README, web/, pages.yml, ...) skip the build. A job-level
