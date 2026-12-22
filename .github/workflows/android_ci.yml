@@ -3,8 +3,8 @@ name: Android CI
 # Branches only: a tag push points at a commit this workflow already verified, and the
 # release workflow builds it again anyway.
 # Runs only when app code, the Gradle build or this workflow changed. Docs or web-only
-# pushes (README, web/, ...) start no run, so the required checks stay missing on such a
-# PR and it needs an admin merge.
+# pushes (README, web/, ...) start no run, so the required checks are missing on that
+# commit and the PR needs an admin merge.
 on:
   push:
     branches: [ '**' ]
@@ -18,42 +18,7 @@ on:
       - '.github/workflows/android_ci.yml'
 
 jobs:
-  # Docs or web-only changes (README, web/, pages.yml, ...) skip the build. A job-level
-  # skip instead of an `on.paths` filter, so the required "build" check still reports
-  # (as skipped) and does not block the PR.
-  changes:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      pull-requests: read
-    outputs:
-      app: ${{ steps.filter.outputs.app }}
-    steps:
-      - name: checkout source
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      # push to a feature branch: diff against the merge-base with main;
-      # push to main: diff against the commit before the push; pull_request: PR diff.
-      - name: detect relevant changes
-        uses: dorny/paths-filter@v4
-        id: filter
-        with:
-          filters: |
-            app:
-              - 'app/**'
-              - 'gradle/**'
-              - '*.gradle'
-              - 'gradle.properties'
-              - 'gradlew'
-              - 'gradlew.bat'
-              - '.github/workflows/android_ci.yml'
-
   build:
-    needs: changes
-    if: needs.changes.outputs.app == 'true'
     runs-on: ubuntu-latest # https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2204-Readme.md
     timeout-minutes: 60
 
