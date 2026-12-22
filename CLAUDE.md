@@ -105,7 +105,7 @@ Preference key constants are defined at top-level in `AppSettingsActivity.kt` an
 
 ### Build / dependency notes
 
-- AGP `9.1.1` on Gradle `9.6.1`, JVM target `17`
+- AGP `9.4.1` on Gradle `9.9.4`, JVM target `17`
 - Kotlin comes from AGP's **built-in Kotlin support** (`2.2.10`) — there is no `org.jetbrains.kotlin.android` plugin in the build files. Setting `android.builtInKotlin=false` without adding that plugin back produces an APK with no app classes in it and still reports `BUILD SUCCESSFUL`.
 - JaCoCo `0.8.15` — coverage report task is `jacocoTestReport` (not the default Gradle one). Its `classDirectories` are read from the compile tasks' `destinationDirectory`, because AGP 9 moved the intermediate class dirs (`intermediates/built_in_kotlinc/...`, `intermediates/javac/<variant>/<task>/classes`).
 - SonarCloud project: `arburk_vscp` / org `arburk`
