@@ -63,7 +63,8 @@ jobs:
           api-level: 35
           target: aosp_atd
           arch: x86_64
-          channel: canary
+          # Pin to stable so emulator updates cannot silently break the build.
+          channel: stable
           emulator-boot-timeout: 300
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -logcat-output ${{ github.workspace }}/app/build/reports/avd35.log
           disable-animations: true
